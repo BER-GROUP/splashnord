@@ -38,9 +38,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
 <style>
 :root {
-  --grey:    #3a3a3a;
-  --grey2:   #404040;
-  --grey3:   #333333;
+  --grey:    #000000;
+  --grey2:   #0a0a0a;
+  --grey3:   #111111;
   --border:  rgba(255,255,255,0.09);
   --white:   #ffffff;
   --dim:     rgba(255,255,255,0.55);
@@ -80,13 +80,13 @@ nav{
 }
 .nav-bg{
   position:absolute;inset:0;
-  background:rgba(58,58,58,0);
+  background:rgba(0,0,0,0);
   backdrop-filter:blur(0px);
   border-bottom:1px solid transparent;
   transition:all .4s;
 }
 nav.scrolled .nav-bg{
-  background:rgba(58,58,58,0.92);
+  background:rgba(0,0,0,0.92);
   backdrop-filter:blur(20px);
   border-bottom-color:var(--border);
 }
@@ -125,7 +125,7 @@ nav.scrolled .nav-bg{
 .hero::after{
   content:'';
   position:absolute;inset:0;
-  background:rgba(30,30,30,0.78);
+  background:rgba(0,0,0,0.6);
   z-index:0;
   pointer-events:none;
 }
@@ -547,6 +547,11 @@ footer{background:var(--grey2);border-top:1px solid var(--border);padding:56px 5
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
 .footer-col a{font-size:13px;color:rgba(255,255,255,.3);text-decoration:none;transition:color .2s;}
 .footer-col a:hover{color:var(--blue);}
+.footer-disclaimer{
+  max-width:1140px;margin:0 auto;
+  padding:14px 0 0;border-top:1px solid var(--faint);
+  font-size:11px;line-height:1.6;color:rgba(255,255,255,.3);
+}
 .footer-bottom{
   max-width:1140px;margin:0 auto;
   display:flex;justify-content:space-between;align-items:center;
@@ -1154,9 +1159,11 @@ footer{background:var(--grey2);border-top:1px solid var(--border);padding:56px 5
         <li><a href="https://g.page/r/CewFESPbmW0EEBM/review" target="_blank" rel="noopener">Laissez-nous un avis</a></li>
         <li><a href="#mentions-legales" onclick="openModal('mentions')">Mentions légales</a></li>
         <li><a href="#confidentialite" onclick="openModal('rgpd')">Politique de confidentialité</a></li>
+        <li><a href="#cookies" onclick="manageCookies();return false;">Gérer les cookies</a></li>
       </ul>
     </div>
   </div>
+  <p class="footer-disclaimer">Splash Nord est une marque indépendante. Ce site ne fait pas partie de Facebook ni de Meta Platforms, Inc., et n'est en aucun cas approuvé par eux. FACEBOOK et INSTAGRAM sont des marques de Meta Platforms, Inc.</p>
   <div class="footer-bottom">
     <span>© 2026 Splash Nord · Nord-Pas-de-Calais</span>
     <span>splashnord.fr</span>
@@ -1334,7 +1341,7 @@ gsap.utils.toArray('.why-item').forEach(el => {
   <div class="legal-modal-inner">
     <button class="legal-close" onclick="closeModal()">✕</button>
     <h2>Politique de confidentialité</h2>
-    <p><em>Dernière mise à jour : juin 2026</em></p>
+    <p><em>Dernière mise à jour : octobre 2026</em></p>
 
     <h3>1. Responsable du traitement</h3>
     <p>
@@ -1368,7 +1375,7 @@ gsap.utils.toArray('.why-item').forEach(el => {
     <p>Vos données sont conservées pendant une durée maximale de <strong>3 ans</strong> à compter de votre dernière prise de contact, conformément aux recommandations de la CNIL.</p>
 
     <h3>6. Destinataires des données</h3>
-    <p>Vos données sont destinées exclusivement à Splash Nord. Elles ne sont ni vendues, ni louées, ni transmises à des tiers, à l'exception des prestataires techniques strictement nécessaires au fonctionnement du site (hébergeur Netlify), lesquels s'engagent à les traiter de manière confidentielle.</p>
+    <p>Vos données sont destinées exclusivement à Splash Nord. Elles ne sont ni vendues, ni louées, ni transmises à des tiers, à l'exception des prestataires techniques strictement nécessaires au fonctionnement du site (hébergeur Netlify, service de réception des formulaires Formspree), lesquels s'engagent à les traiter de manière confidentielle.</p>
 
     <h3>7. Vos droits</h3>
     <p>Conformément au RGPD (Règlement UE 2016/679) et à la loi Informatique et Libertés, vous disposez des droits suivants :</p>
@@ -1384,7 +1391,9 @@ gsap.utils.toArray('.why-item').forEach(el => {
     Vous pouvez également adresser une réclamation à la <strong>CNIL</strong> : cnil.fr</p>
 
     <h3>8. Cookies</h3>
-    <p>Ce site n'utilise pas de cookies de traçage ou publicitaires. Aucun cookie tiers n'est déposé sur votre terminal. Les seules données techniques collectées sont inhérentes au fonctionnement de l'hébergeur (logs serveur).</p>
+    <p>Ce site utilise uniquement des cookies techniques indispensables à son fonctionnement (mémorisation de votre choix concernant les cookies) ainsi que les données techniques inhérentes à l'hébergeur (logs serveur).</p>
+    <p><strong>Pixel Meta (Facebook / Instagram) :</strong> avec votre consentement uniquement, nous utilisons le pixel Meta afin de mesurer l'efficacité de nos campagnes publicitaires et d'adapter leur diffusion. Il dépose un cookie (<em>_fbp</em>, durée d'environ 3 mois) et transmet à Meta Platforms Ireland Ltd des informations sur votre navigation (pages consultées, envoi du formulaire de devis, adresse IP, identifiant du navigateur). Ces données peuvent être transférées hors de l'Union européenne, notamment aux États-Unis, dans le cadre des garanties prévues par Meta. Aucun pixel n'est chargé tant que vous n'avez pas cliqué sur « Accepter ».</p>
+    <p>Vous pouvez refuser, ou retirer votre consentement à tout moment, via le lien « Gérer les cookies » en bas de page. Vous pouvez aussi consulter la politique de Meta : facebook.com/privacy/policy.</p>
 
     <h3>9. Sécurité</h3>
     <p>Splash Nord met en œuvre les mesures techniques et organisationnelles appropriées pour protéger vos données contre toute perte, destruction accidentelle, altération ou accès non autorisé.</p>
@@ -1463,7 +1472,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal();
   <div class="cookie-inner">
     <div class="cookie-text">
       <div class="cookie-title">🍪 Ce site utilise des cookies</div>
-      <div class="cookie-desc">Nous utilisons uniquement des cookies techniques indispensables au fonctionnement du site. Aucun cookie publicitaire ou de traçage tiers n'est déposé. <button class="cookie-link" onclick="openModal('rgpd')">En savoir plus</button></div>
+      <div class="cookie-desc">Nous utilisons des cookies techniques indispensables au fonctionnement du site et, avec votre accord, le pixel Meta (Facebook / Instagram) pour mesurer l'efficacité de nos publicités. Vous pouvez refuser ou changer d'avis à tout moment. <button class="cookie-link" onclick="openModal('rgpd')">En savoir plus</button></div>
     </div>
     <div class="cookie-actions">
       <button class="cookie-refuse" onclick="closeCookies('refuse')">Refuser</button>
@@ -1545,20 +1554,61 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal();
 </style>
 
 <script>
-(function() {
-  const consent = localStorage.getItem('sn_cookie_consent');
-  if (consent) {
-    document.getElementById('cookie-banner').classList.add('hidden');
-    setTimeout(() => document.getElementById('cookie-banner').style.display = 'none', 300);
-  }
-})();
+/* ── CONSENTEMENT COOKIES + PIXEL META ──
+   Le pixel Meta n'est chargé qu'APRÈS un clic sur « Accepter ».
+   Tant que META_PIXEL_ID est vide, aucun pixel n'est chargé. */
+const META_PIXEL_ID = '1529108315641908';
+const CONSENT_KEY = 'sn_cookie_consent_v2';
 
-function closeCookies(choice) {
-  localStorage.setItem('sn_cookie_consent', choice);
+function loadMetaPixel() {
+  if (!META_PIXEL_ID || window.fbq) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView');
+}
+
+function hideCookieBanner() {
   const banner = document.getElementById('cookie-banner');
   banner.classList.add('hidden');
   setTimeout(() => banner.style.display = 'none', 300);
 }
+
+function showCookieBanner() {
+  const banner = document.getElementById('cookie-banner');
+  banner.style.display = '';
+  requestAnimationFrame(() => banner.classList.remove('hidden'));
+}
+
+(function() {
+  try { localStorage.removeItem('sn_cookie_consent'); } catch(e) {} /* ancien choix : plus valable */
+  const consent = localStorage.getItem(CONSENT_KEY);
+  if (consent) hideCookieBanner();
+  if (consent === 'accept') loadMetaPixel();
+})();
+
+function closeCookies(choice) {
+  const hadPixel = !!window.fbq;
+  localStorage.setItem(CONSENT_KEY, choice);
+  hideCookieBanner();
+  if (choice === 'accept') loadMetaPixel();
+  if (choice === 'refuse' && hadPixel) location.reload(); /* coupe le pixel déjà chargé */
+}
+
+function manageCookies() {
+  localStorage.removeItem(CONSENT_KEY);
+  showCookieBanner();
+}
+
+/* Événement « Lead » à l'envoi du formulaire de devis (si consentement donné) */
+document.addEventListener('submit', function(e) {
+  if (e.target && e.target.classList && e.target.classList.contains('form-card') && window.fbq) {
+    fbq('track', 'Lead');
+  }
+});
 </script>
 
 
