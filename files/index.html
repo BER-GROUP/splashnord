@@ -559,6 +559,16 @@ footer{background:var(--grey2);border-top:1px solid var(--border);padding:56px 5
   flex-wrap:wrap;gap:8px;
 }
 
+
+/* ── SAP ── */
+.sap-band{margin-top:40px;background:var(--grey3);border:1px solid var(--border);border-radius:20px;padding:32px 40px;display:flex;align-items:center;gap:36px;}
+.sap-band img{width:260px;max-width:100%;height:auto;flex-shrink:0;background:#fff;border-radius:14px;padding:10px 14px;}
+.sap-band h3{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--white);margin-bottom:8px;}
+.sap-band p{font-size:13px;color:var(--dim);line-height:1.7;margin-bottom:6px;}
+.sap-band .sap-legal{font-size:11px;color:rgba(255,255,255,.35);margin-bottom:0;}
+.sap-badge{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--white);background:rgba(2,111,252,.18);border:1px solid rgba(2,111,252,.5);border-radius:100px;padding:5px 12px;}
+@media(max-width:960px){.sap-band{flex-direction:column;align-items:flex-start;padding:26px 24px;gap:20px;}.sap-band img{width:220px;}}
+
 /* ── RESPONSIVE ── */
 @media(max-width:960px){
   .services-track{grid-template-columns:1fr;}
@@ -864,6 +874,7 @@ footer{background:var(--grey2);border-top:1px solid var(--border);padding:56px 5
           <div class="spec-row"><span class="spec-k">Traitement</span><span class="spec-v">Anti-glisse · Hydrofuge</span></div>
           <div class="spec-row"><span class="spec-k">Délai</span><span class="spec-v">Sous 7 jours</span></div>
         </div>
+        <a href="#credit-impot" class="sap-badge" style="text-decoration:none;grid-column:2;justify-self:start;margin-top:14px;">Éligible crédit d'impôt 50 % (SAP)</a>
       </div>
       <div class="service-card">
         <div class="service-num">04</div>
@@ -987,6 +998,16 @@ footer{background:var(--grey2);border-top:1px solid var(--border);padding:56px 5
       </div>
     </div>
 
+
+    <!-- SERVICES À LA PERSONNE -->
+    <div class="sap-band" id="credit-impot">
+      <img src="logo-sap.png" alt="Services à la personne – réduction d'impôts de 50 %" width="260" height="143" loading="lazy">
+      <div>
+        <h3>Nettoyage de terrasse : 50 % de réduction d'impôts</h3>
+        <p>Le nettoyage de terrasses et d'allées chez les particuliers relève des services à la personne et peut ouvrir droit à un crédit d'impôt de 50 % des sommes versées (hors frais de déplacement), dans la limite des plafonds en vigueur. Une attestation fiscale vous est remise après règlement.</p>
+        <p class="sap-legal">Splash Nord intervient au titre de l'organisme de services à la personne Accès SAP – N° SAP532923984. Crédit d'impôt selon l'article 199 sexdecies du CGI, sous réserve des conditions d'éligibilité de votre situation. Les autres prestations (toiture, façade…) ne sont pas concernées.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1163,7 +1184,8 @@ footer{background:var(--grey2);border-top:1px solid var(--border);padding:56px 5
       </ul>
     </div>
   </div>
-  <p class="footer-disclaimer">Splash Nord est une marque indépendante. Ce site ne fait pas partie de Facebook ni de Meta Platforms, Inc., et n'est en aucun cas approuvé par eux. FACEBOOK et INSTAGRAM sont des marques de Meta Platforms, Inc.</p>
+  <p class="footer-disclaimer">Services à la personne : organisme adhérent Accès SAP – N° SAP532923984. Le nettoyage de terrasses et d'allées chez les particuliers peut ouvrir droit à un crédit d'impôt de 50 % (art. 199 sexdecies du CGI), dans les conditions et limites en vigueur.</p>
+  <p class="footer-disclaimer" style="border-top:0;padding-top:6px">Splash Nord est une marque indépendante. Ce site ne fait pas partie de Facebook ni de Meta Platforms, Inc., et n'est en aucun cas approuvé par eux. FACEBOOK et INSTAGRAM sont des marques de Meta Platforms, Inc.</p>
   <div class="footer-bottom">
     <span>© 2026 Splash Nord · Nord-Pas-de-Calais</span>
     <span>splashnord.fr</span>
