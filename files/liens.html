@@ -13,7 +13,7 @@
   --blue:#026FFC;
   --blue-glow: rgba(2,111,252,0.3);
   --whatsapp:#25D366;
-  --grey:#3a3a3a;
+  --grey:#000000;
   --border: rgba(255,255,255,0.09);
   --white:#ffffff;
   --dim: rgba(255,255,255,0.55);
@@ -93,6 +93,16 @@ body{
 .icon-call{background:rgba(255,255,255,0.08);}
 .icon-insta{background:rgba(220,39,67,0.14);}
 
+.btn-review{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:15px 20px;border-radius:14px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  color:var(--white);text-decoration:none;font-size:14px;font-weight:600;
+  transition:transform .15s ease, background .15s ease;
+}
+.btn-review:active{transform:scale(0.97);background:rgba(255,255,255,0.07);}
+.btn-review svg{width:18px;height:18px;flex-shrink:0;}
 .footer-link{
   margin-top:4px;font-size:12.5px;color:var(--dim);text-decoration:none;
   border-bottom:1px solid transparent;padding-bottom:1px;
@@ -165,6 +175,11 @@ body{
       </a>
 
     </div>
+
+    <a class="btn-review" href="https://g.page/r/CewFESPbmW0EEBM/review" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z" fill="#FBBC04"/></svg>
+      Laisser un avis Google
+    </a>
 
   </div>
 
