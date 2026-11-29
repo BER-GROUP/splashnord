@@ -1435,6 +1435,7 @@ gsap.utils.toArray('.why-item').forEach(el => {
 
     <h3>8. Cookies</h3>
     <p>Ce site utilise uniquement des cookies techniques indispensables à son fonctionnement (mémorisation de votre choix concernant les cookies) ainsi que les données techniques inhérentes à l'hébergeur (logs serveur).</p>
+    <p><strong>Mesure d'audience :</strong> avec votre consentement uniquement, nous mesurons la fréquentation du site (pages consultées, provenance, type d'appareil, ville approximative, clics sur le téléphone ou l'e-mail, envoi du formulaire de devis) afin d'améliorer nos pages. Cette mesure dépose un cookie (<em>sn_vid</em>, identifiant aléatoire, durée de 6 mois) et utilise un compteur hébergé par Cloudflare, Inc. Aucune adresse IP n'est enregistrée et aucune donnée n'est revendue. Aucune mesure n'est effectuée tant que vous n'avez pas cliqué sur « Accepter ».</p>
     <p><strong>Pixel Meta (Facebook / Instagram) :</strong> avec votre consentement uniquement, nous utilisons le pixel Meta afin de mesurer l'efficacité de nos campagnes publicitaires et d'adapter leur diffusion. Il dépose un cookie (<em>_fbp</em>, durée d'environ 3 mois) et transmet à Meta Platforms Ireland Ltd des informations sur votre navigation (pages consultées, envoi du formulaire de devis, adresse IP, identifiant du navigateur). Ces données peuvent être transférées hors de l'Union européenne, notamment aux États-Unis, dans le cadre des garanties prévues par Meta. Aucun pixel n'est chargé tant que vous n'avez pas cliqué sur « Accepter ».</p>
     <p>Vous pouvez refuser, ou retirer votre consentement à tout moment, via le lien « Gérer les cookies » en bas de page. Vous pouvez aussi consulter la politique de Meta : facebook.com/privacy/policy.</p>
 
@@ -1516,7 +1517,7 @@ window.addEventListener('load', function(){ if(location.hash==='#mentions-legale
   <div class="cookie-inner">
     <div class="cookie-text">
       <div class="cookie-title">🍪 Ce site utilise des cookies</div>
-      <div class="cookie-desc">Nous utilisons des cookies techniques indispensables au fonctionnement du site et, avec votre accord, le pixel Meta (Facebook / Instagram) pour mesurer l'efficacité de nos publicités. Vous pouvez refuser ou changer d'avis à tout moment. <button class="cookie-link" onclick="openModal('rgpd')">En savoir plus</button></div>
+      <div class="cookie-desc">Nous utilisons des cookies techniques indispensables au fonctionnement du site et, avec votre accord, une mesure d'audience anonyme de notre site (pages vues, provenance, appels et demandes de devis) ainsi que le pixel Meta (Facebook / Instagram) pour mesurer l'efficacité de nos publicités. Vous pouvez refuser ou changer d'avis à tout moment. <button class="cookie-link" onclick="openModal('rgpd')">En savoir plus</button></div>
     </div>
     <div class="cookie-actions">
       <button class="cookie-refuse" onclick="closeCookies('refuse')">Refuser</button>
@@ -1615,6 +1616,77 @@ function loadMetaPixel() {
   fbq('track', 'PageView');
 }
 
+
+/* ── MESURE D'AUDIENCE (compteur maison, après « Accepter » uniquement) ──
+   Aucune adresse IP stockée. Cookie « sn_vid » (identifiant aléatoire, 6 mois). */
+const STATS_URL = 'https://splashnord-stats.guillaume-bersa.workers.dev/e';
+let statsOn = false, statsT0 = 0, scroll75 = false;
+
+function snCookie(name) {
+  const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  return m ? decodeURIComponent(m[1]) : '';
+}
+function snRand() {
+  const a = new Uint8Array(8); crypto.getRandomValues(a);
+  return Array.from(a, x => x.toString(16).padStart(2, '0')).join('');
+}
+function snVisitor() {
+  let v = snCookie('sn_vid');
+  if (!v) v = snRand();
+  document.cookie = 'sn_vid=' + v + ';max-age=' + (180 * 86400) + ';path=/;SameSite=Lax;Secure';
+  return v;
+}
+function snSession() {
+  let s = ''; try { s = sessionStorage.getItem('sn_sid') || ''; } catch (e) {}
+  if (!s) { s = snRand(); try { sessionStorage.setItem('sn_sid', s); } catch (e) {} }
+  return s;
+}
+function snFirstTouch() {
+  let t = null; try { t = JSON.parse(sessionStorage.getItem('sn_ft') || 'null'); } catch (e) {}
+  if (t) return t;
+  const q = new URLSearchParams(location.search);
+  t = { r: document.referrer || '', us: q.get('utm_source') || '', um: q.get('utm_medium') || '', uc: q.get('utm_campaign') || '', fb: q.get('fbclid') ? 1 : 0 };
+  try { sessionStorage.setItem('sn_ft', JSON.stringify(t)); } catch (e) {}
+  return t;
+}
+function snSend(type, extra) {
+  if (!statsOn) return;
+  const body = Object.assign({ t: type, vid: snVisitor(), sid: snSession(), p: location.pathname.replace(/index\.html$/, ''), w: window.innerWidth, l: navigator.language }, snFirstTouch(), extra || {});
+  const data = JSON.stringify(body);
+  try { if (navigator.sendBeacon && navigator.sendBeacon(STATS_URL, data)) return; } catch (e) {}
+  try { fetch(STATS_URL, { method: 'POST', body: data, keepalive: true, mode: 'cors' }); } catch (e) {}
+}
+function startStats() {
+  if (statsOn) return;
+  statsOn = true; statsT0 = Date.now();
+  snSend('pv');
+}
+function stopStats() {
+  statsOn = false;
+  document.cookie = 'sn_vid=;max-age=0;path=/;SameSite=Lax;Secure';
+  try { sessionStorage.removeItem('sn_sid'); sessionStorage.removeItem('sn_ft'); } catch (e) {}
+}
+document.addEventListener('click', function(e) {
+  const a = e.target.closest ? e.target.closest('a,button') : null;
+  if (!a) return;
+  const href = a.getAttribute('href') || '';
+  if (href.indexOf('tel:') === 0) snSend('tel');
+  else if (href.indexOf('mailto:') === 0) snSend('mail');
+  else if (a.classList.contains('btn-primary') || a.classList.contains('nav-cta') || /devis/i.test(a.textContent) && href.indexOf('#contact') !== -1) snSend('cta');
+});
+document.addEventListener('submit', function(e) {
+  if (e.target && e.target.classList && e.target.classList.contains('form-card')) snSend('lead');
+});
+window.addEventListener('scroll', function() {
+  if (!statsOn || scroll75) return;
+  const h = document.documentElement;
+  if ((window.scrollY + window.innerHeight) / h.scrollHeight > .75) { scroll75 = true; snSend('scroll75'); }
+}, { passive: true });
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'hidden' && statsOn) snSend('leave', { d: Math.round((Date.now() - statsT0) / 1000) });
+  else if (document.visibilityState === 'visible') statsT0 = Date.now();
+});
+
 function hideCookieBanner() {
   const banner = document.getElementById('cookie-banner');
   banner.classList.add('hidden');
@@ -1631,15 +1703,15 @@ function showCookieBanner() {
   try { localStorage.removeItem('sn_cookie_consent'); } catch(e) {} /* ancien choix : plus valable */
   const consent = localStorage.getItem(CONSENT_KEY);
   if (consent) hideCookieBanner();
-  if (consent === 'accept') loadMetaPixel();
+  if (consent === 'accept') { loadMetaPixel(); startStats(); }
 })();
 
 function closeCookies(choice) {
   const hadPixel = !!window.fbq;
   localStorage.setItem(CONSENT_KEY, choice);
   hideCookieBanner();
-  if (choice === 'accept') loadMetaPixel();
-  if (choice === 'refuse' && hadPixel) location.reload(); /* coupe le pixel déjà chargé */
+  if (choice === 'accept') { loadMetaPixel(); startStats(); }
+  if (choice === 'refuse') { stopStats(); if (hadPixel) location.reload(); } /* coupe le pixel déjà chargé */
 }
 
 function manageCookies() {
