@@ -758,6 +758,21 @@ footer{background:var(--grey2);border-top:1px solid var(--border);padding:56px 5
   ]
 }
 </script>
+<style>
+/* Cartes services : empilées proprement sur mobile */
+@media(max-width:768px){
+  .service-card{display:block;padding:24px 20px}
+  .service-card .service-icon{width:60px;height:60px;margin-bottom:16px}
+  .service-card .service-num{margin-bottom:6px}
+  .service-card h3{font-size:20px;margin-bottom:10px}
+  .service-card p{font-size:14px;line-height:1.65;margin-bottom:16px}
+  .service-card .spec-row{gap:16px;align-items:flex-start}
+  .service-card .spec-k{flex:0 0 auto;max-width:42%}
+  .service-card .spec-v{text-align:right;flex:1 1 auto}
+  .service-card .sap-badge{margin-top:14px}
+  .service-card>a{margin-top:16px!important}
+}
+</style>
 </head>
 <body>
 
