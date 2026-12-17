@@ -774,6 +774,102 @@ footer{background:var(--grey2);border-top:1px solid var(--border);padding:56px 5
   .service-card>a{margin-top:16px!important}
 }
 </style>
+<style id="hero-v2">
+.hero{background:radial-gradient(1200px 600px at 75% 30%,rgba(2,111,252,.14),transparent 60%),#050505 !important;}
+.hero::before{display:none !important;}
+.hero-inner.hero-v2{
+  max-width:1180px;width:100%;text-align:left;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+  flex-direction:unset;
+}
+.hero-left{display:flex;flex-direction:column;align-items:flex-start;}
+.hero-v2 .hero-badge{margin-bottom:28px;}
+.hero-v2 .hero-title{margin-bottom:22px;}
+.hero-v2 .hero-sub{max-width:520px;margin-bottom:30px;}
+.hero-v2 .hero-btns{justify-content:flex-start;margin-bottom:26px;}
+.btn-call{font-size:17px;padding:17px 28px;gap:10px;}
+.hero-proof{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--white);
+  background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:100px;
+  padding:9px 18px 9px 14px;margin-bottom:30px;font-size:14px;transition:background .2s,border-color .2s;
+}
+.hero-proof:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.25);}
+.hero-stars{color:#FBBC04;letter-spacing:2px;font-size:15px;}
+.hero-proof-txt{color:var(--dim);}
+.hero-proof-txt strong{color:var(--white);font-weight:700;}
+.hero-v2 .hero-checks{
+  list-style:none;display:flex;flex-direction:column;gap:10px;
+  border:none;background:none;backdrop-filter:none;border-radius:0;margin:0;padding:0;
+}
+.hero-checks li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim);padding:0;border:none;text-align:left;flex:none;}
+.hero-right{display:flex;justify-content:center;}
+.hero-photo{position:relative;margin:0;width:min(440px,100%);}
+.hero-photo::before{
+  content:'';position:absolute;inset:-14%;z-index:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(2,111,252,.35),transparent 65%);filter:blur(30px);
+}
+.hero-photo img{position:relative;z-index:1;width:100%;height:auto;display:block;border-radius:50%;
+  box-shadow:0 20px 60px rgba(0,0,0,.55);}
+.hero-photo figcaption{
+  position:absolute;z-index:2;left:50%;bottom:-6px;transform:translateX(-50%);
+  background:rgba(12,12,14,.92);border:1px solid var(--border);border-radius:14px;
+  padding:10px 20px;text-align:center;white-space:nowrap;backdrop-filter:blur(8px);
+}
+.hero-photo figcaption strong{display:block;font-size:15px;font-weight:700;}
+.hero-photo figcaption span{display:block;font-size:12px;color:var(--dim);margin-top:2px;}
+.call-bar{display:none;}
+@media(max-width:900px){
+  .hero-inner.hero-v2{grid-template-columns:1fr;gap:30px;text-align:left;padding-top:24px;}
+  .hero-right{order:-1;}
+  .hero-photo{width:min(210px,56vw);}
+  .hero-v2 .hero-title{font-size:clamp(34px,10vw,48px);}
+}
+@media(max-width:768px){
+  .hero-v2 .hero-btns{flex-direction:column;align-items:stretch;width:100%;}
+  .hero-v2 .hero-btns a{justify-content:center;}
+  .call-bar{
+    display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:90;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(8,8,10,.94);backdrop-filter:blur(12px);border-top:1px solid var(--border);
+  }
+  .call-bar a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:14px 10px;border-radius:12px;}
+  .call-bar .cb-call{background:var(--blue);color:#fff;}
+  .call-bar .cb-devis{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--border);}
+  body{padding-bottom:70px;}
+}
+.nav-phone{font-weight:700 !important;color:var(--white) !important;}
+</style>
+<style id="hero-photo-v3">
+.hero-photo{width:min(430px,100%);}
+.hero-photo img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;border:1px solid rgba(255,255,255,.14);}
+.hero-photo::before{border-radius:30px;inset:-6%;}
+.hero-photo figcaption{bottom:-18px;padding:12px 22px;}
+.hero-photo figcaption strong{font-size:16px;}
+@media(max-width:900px){.hero-photo{width:min(300px,78vw);margin-bottom:14px;}.hero-photo img{aspect-ratio:1/1;object-position:70% 30%;}}
+</style>
+<style id="hero-font-up">
+.hero-v2 .hero-sub{font-size:20px;line-height:1.65;color:#c4c8d0;font-weight:400;max-width:560px;}
+.hero-v2 .hero-badge{font-size:14px;}
+.hero-v2 .hero-checks li{font-size:17px;color:#d5d8de;gap:12px;}
+.hero-v2 .hero-checks svg{width:20px;height:20px;flex:none;}
+.hero-v2 .btn-outline{font-size:17px;}
+.hero-proof{font-size:16px;}
+.hero-stars{font-size:18px;}
+.hero-photo figcaption span{font-size:14px;}
+.hero-photo figcaption strong{font-size:17px;}
+@media(max-width:640px){.hero-v2 .hero-sub{font-size:18px;}.hero-v2 .hero-checks li{font-size:16px;}}
+</style>
+<style id="ba-strip">
+.ba-strip{padding:70px 5% 20px;background:#050505;}
+.ba-wrap{max-width:1180px;margin:0 auto;}
+.ba-strip .eyebrow{margin-bottom:10px;}
+.ba-strip h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.2;margin-bottom:28px;}
+.ba-strip h2 em{font-style:normal;color:var(--blue);}
+.ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;}
+.ba-grid figure{margin:0;}
+.ba-grid img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--border);}
+.ba-grid figcaption{margin-top:10px;font-size:14px;color:var(--dim);}
+</style>
 </head>
 <body>
 
@@ -797,6 +893,7 @@ footer{background:var(--grey2);border-top:1px solid var(--border);padding:56px 5
     <li><a href="#services">Services</a></li>
     <li><a href="#forfaits">Forfaits</a></li>
     <li><a href="#zone">Zone</a></li>
+    <li><a href="tel:+33775355917" class="nav-phone">07 75 35 59 17</a></li>
     <li><a href="#contact" class="nav-cta">Devis gratuit</a></li>
   </ul>
 </nav>
@@ -807,46 +904,66 @@ footer{background:var(--grey2);border-top:1px solid var(--border);padding:56px 5
   <div class="hero-orb hero-orb-1" id="orb1"></div>
   <div class="hero-orb hero-orb-2" id="orb2"></div>
 
-  <div class="hero-inner">
-    <div class="hero-badge" id="heroBadge">
-      <span class="hero-badge-dot"></span>
-      Résultat garanti ou on revient
+  <div class="hero-inner hero-v2">
+    <div class="hero-left">
+      <div class="hero-badge" id="heroBadge">
+        <span class="hero-badge-dot"></span>
+        Résultat garanti ou on revient
+      </div>
+      <h1 class="hero-title" id="heroTitle">
+        <span style="display:block;">Votre extérieur</span>
+        <span style="display:block;color:var(--white);">retrouve</span>
+        <span style="display:block;color:var(--blue);">son éclat.</span>
+      </h1>
+      <p class="hero-sub" id="heroSub">
+        Nettoyage professionnel de toitures, façades, terrasses et gouttières autour de Lambersart. Rencontrons-nous, devis gratuit sous 24 heures.
+      </p>
+      <div class="hero-btns" id="heroBtns">
+        <a href="tel:+33775355917" class="btn-blue btn-call">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.6 21 3 12.4 3 2c0-.6.4-1 1-1h3.2c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" stroke="white" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          07 75 35 59 17
+        </a>
+        <a href="#contact" class="btn-outline">Devis gratuit →</a>
+      </div>
+      <a class="hero-proof" href="https://share.google/2nXS5Ct1ViXpoLi45" target="_blank" rel="noopener" aria-label="Lire les avis Google de Splash Nord" title="Lire les avis Google">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#4285F4" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+        <span class="hero-stars">★★★★★</span>
+        <span class="hero-proof-txt"><strong>8 avis</strong> Google · <u>Lire les avis</u></span>
+      </a>
+      <ul class="hero-kpis hero-checks" id="heroKpis">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#4a9eff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Intervention sans échafaudage</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#4a9eff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Pression adaptée à chaque support</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#4a9eff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Matériel professionnel haute performance</li>
+      </ul>
     </div>
-    <h1 class="hero-title" id="heroTitle">
-      <span style="display:block;">Votre extérieur</span>
-      <span style="display:block;color:var(--white);">retrouve</span>
-      <span style="display:block;color:var(--blue);">son éclat.</span>
-    </h1>
-    <p class="hero-sub" id="heroSub">
-      Nettoyage professionnel de toitures, façades et terrasses dans le Nord-Pas-de-Calais. Équipement thermique haute performance, intervention sans échafaudage, résultat garanti.
-    </p>
-    <div class="hero-btns" id="heroBtns">
-      <a href="#contact" class="btn-blue">Devis gratuit →</a>
-      <a href="#services" class="btn-outline">Découvrir nos services</a>
-    </div>
-    <div class="hero-kpis" id="heroKpis">
-      <div class="hero-kpi">
-        <div class="kpi-val">100<span>%</span></div>
-        <div class="kpi-label">Satisfaction garantie</div>
-      </div>
-      <div class="hero-kpi">
-        <div class="kpi-val">24<span>h</span></div>
-        <div class="kpi-label">Délai de réponse</div>
-      </div>
-      <div class="hero-kpi">
-        <div class="kpi-val">5</div>
-        <div class="kpi-label">Spécialités</div>
-      </div>
-      <div class="hero-kpi">
-        <div class="kpi-val">0<span>€</span></div>
-        <div class="kpi-label">Devis gratuit</div>
-      </div>
+
+    <div class="hero-right">
+      <figure class="hero-photo">
+        <img src="/img/guillaume-lambersart-splash-nord.jpg" alt="Guillaume, fondateur de Splash Nord et Lambersartois, devant son matériel de nettoyage haute pression" width="900" height="1125" fetchpriority="high"/>
+        <figcaption>
+          <strong>Guillaume, Lambersartois</strong>
+          <span>Fondateur de Splash Nord</span>
+        </figcaption>
+      </figure>
     </div>
   </div>
 
-  <div class="scroll-indicator" id="scrollIndicator">
+<div class="scroll-indicator" id="scrollIndicator">
     <span>Scroll</span>
     <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- AVANT / APRÈS : pour ajouter une photo, copier un bloc <figure> ci-dessous (image dans /img/) -->
+<section class="ba-strip" id="resultats" aria-label="Avant et après nos chantiers">
+  <div class="ba-wrap">
+    <div class="eyebrow">Résultats</div>
+    <h2>Avant / après <em>sur nos chantiers</em></h2>
+    <div class="ba-grid">
+      <figure><img src="/img/avant-apres-gouttiere-curage.jpg" alt="Avant et après le nettoyage d'une gouttière envahie d'herbes et de mousses" width="1024" height="768" loading="lazy"/><figcaption>Gouttière envahie d'herbes et de mousses, avant et après curage.</figcaption></figure>
+      <figure><img src="/img/avant-apres-allee-paves.jpg" alt="Avant et après le nettoyage d'une allée en pavés" width="1024" height="768" loading="lazy"/><figcaption>Allée en pavés, avant et après nettoyage.</figcaption></figure>
+      <figure><img src="/img/avant-apres-gouttiere-facade.jpg" alt="Avant et après le nettoyage extérieur d'une gouttière et de sa descente d'eau pluviale" width="1024" height="768" loading="lazy"/><figcaption>Gouttière et descente d'eau pluviale, vues d'en bas : avant et après.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -1735,5 +1852,6 @@ document.addEventListener('submit', function(e) {
 // Formulaire Formspree - soumission native
 
 </script>
+<div class="call-bar" aria-label="Contact rapide"><a class="cb-call" href="tel:+33775355917">📞 Appeler</a><a class="cb-devis" href="#contact">Devis gratuit</a></div>
 </body>
 </html>
